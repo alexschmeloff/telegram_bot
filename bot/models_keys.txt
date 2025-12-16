@@ -1,0 +1,1 @@
+OPENAI: мой_ключ_OPENAI

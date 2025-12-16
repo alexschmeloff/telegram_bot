@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  telegram_bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile
+    container_name: telegram_bot
+    depends_on:
+      - bot_postgres
+    volumes:
+      - ./bot:/app
+    environment:
+      POSTGRES_HOST: bot_postgres
+      POSTGRES_USER: botuser
+      POSTGRES_PASSWORD: botpassword
+      POSTGRES_DB: botdb
+    stdin_open: true
+    tty: true
+
+  bot_postgres:
+    image: postgres:15
+    container_name: bot_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: botuser
+      POSTGRES_PASSWORD: botpassword
+      POSTGRES_DB: botdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:
