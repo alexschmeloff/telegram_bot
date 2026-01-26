@@ -1,5 +1,5 @@
 Структура проекта:
-
+```
 telegram_bot\
 ├── docker-compose.yml
 ├── README.md
@@ -16,7 +16,7 @@ telegram_bot\
     ├── run_sql.py
     ├── sql_generator.py
     └── videos.json
-
+```
 
 ▪ Как запустить проект локально?
 - чтобы запустить проект локально без Docker сначала установите все необходимые библиотеки, они приведены в файле requirements.txt, а также установите сервер PostgreSQL, и запустите файл bot.py
